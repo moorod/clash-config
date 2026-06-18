@@ -3,14 +3,13 @@ socks-port: 7891
 allow-lan: true
 mode: Rule
 log-level: warning
-ipv6: false
 
 proxies:
-  - name: "首尔直连"
+  - name: "🇰🇷 首尔-VLESS"
     type: vless
     server: 43.155.206.9
     port: 443
-    uuid: 3b7d3f8c-9a2e-4f1b-8c6d-5e9a2f1b8c6d
+    uuid: d639a005-3770-4981-858e-51774a15c0b2
     network: tcp
     tls: true
     servername: www.microsoft.com
@@ -19,33 +18,43 @@ proxies:
     short-id: 92728d93063701ae
     flow: xtls-rprx-vision
     udp: true
-    skip-cert-verify: true
 
-  - name: "阿里中转"
-    type: http
-    server: 43.155.206.9
-    port: 8080
-    skip-cert-verify: true
-
-  - name: "首尔WS备用"
+  - name: "🇰🇷 首尔-WS"
     type: vless
     server: 43.155.206.9
     port: 443
-    uuid: 3b7d3f8c-9a2e-4f1b-8c6d-5e9a2f1b8c6d
+    uuid: d639a005-3770-4981-858e-51774a15c0b2
     network: ws
     tls: true
     servername: www.microsoft.com
-    udp: true
-    skip-cert-verify: true
+    ws-path: /websocket
+    ws-headers:
+      Host: www.microsoft.com
+
+  - name: "🇰🇷 首尔-备用"
+    type: vless
+    server: 43.155.206.9
+    port: 10001
+    uuid: d639a005-3770-4981-858e-51774a15c0b2
+    network: tcp
+    tls: false
+
+  - name: "🇨🇳 阿里中转"
+    type: vless
+    server: 47.122.121.122
+    port: 8080
+    uuid: d639a005-3770-4981-858e-51774a15c0b2
+    network: tcp
+    tls: false
 
 proxy-groups:
-  - name: "节点选择"
+  - name: "Proxy"
     type: select
     proxies:
-      - "首尔直连"
-      - "阿里中转"
-      - "首尔WS备用"
-      - "DIRECT"
+      - "🇰🇷 首尔-VLESS"
+      - "🇰🇷 首尔-WS"
+      - "🇰🇷 首尔-备用"
+      - "🇨🇳 阿里中转"
 
 rules:
-  - MATCH,节点选择
+  - MATCH,Proxy

@@ -28,8 +28,7 @@ proxies:
     tls: true
     servername: www.microsoft.com
     ws-path: /websocket
-    ws-headers:
-      Host: www.microsoft.com
+    udp: true
 
   - name: "🇰🇷 首尔-备用"
     type: vless
@@ -37,7 +36,6 @@ proxies:
     port: 10001
     uuid: d639a005-3770-4981-858e-51774a15c0b2
     network: tcp
-    tls: false
 
   - name: "🇨🇳 阿里中转"
     type: vless
@@ -45,7 +43,6 @@ proxies:
     port: 8080
     uuid: d639a005-3770-4981-858e-51774a15c0b2
     network: tcp
-    tls: false
 
 proxy-groups:
   - name: "Proxy"

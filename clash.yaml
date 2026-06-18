@@ -1,0 +1,51 @@
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: Rule
+log-level: warning
+ipv6: false
+
+proxies:
+  - name: "首尔直连"
+    type: vless
+    server: 43.155.206.9
+    port: 443
+    uuid: 3b7d3f8c-9a2e-4f1b-8c6d-5e9a2f1b8c6d
+    network: tcp
+    tls: true
+    servername: www.microsoft.com
+    reality: true
+    public-key: I1xAxctICZbCurI0MWpcKxbEvwU3M5rAnG_Hq1QczCc
+    short-id: 92728d93063701ae
+    flow: xtls-rprx-vision
+    udp: true
+    skip-cert-verify: true
+
+  - name: "阿里中转"
+    type: http
+    server: 43.155.206.9
+    port: 8080
+    skip-cert-verify: true
+
+  - name: "首尔WS备用"
+    type: vless
+    server: 43.155.206.9
+    port: 443
+    uuid: 3b7d3f8c-9a2e-4f1b-8c6d-5e9a2f1b8c6d
+    network: ws
+    tls: true
+    servername: www.microsoft.com
+    udp: true
+    skip-cert-verify: true
+
+proxy-groups:
+  - name: "节点选择"
+    type: select
+    proxies:
+      - "首尔直连"
+      - "阿里中转"
+      - "首尔WS备用"
+      - "DIRECT"
+
+rules:
+  - MATCH,节点选择
